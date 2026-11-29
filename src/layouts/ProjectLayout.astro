@@ -1,0 +1,53 @@
+---
+// Project write-up page: the station header + project typography on top of SchemaLayout.
+import SchemaLayout from './SchemaLayout.astro';
+import { LINES, type LineKey } from '../lib/lines';
+import '../styles/project.css';
+
+interface Props {
+  line: LineKey;
+  docTitle: string;
+  description?: string;
+  title: string;
+  subtitle: string;
+  statusLeft: string;
+  statusRight: string;
+  footerStatus: string;
+}
+
+const { line, docTitle, description, title, subtitle, statusLeft, statusRight, footerStatus } = Astro.props;
+const l = LINES[line];
+---
+<SchemaLayout
+  title={docTitle}
+  description={description}
+  metaLeft={`t.thatcher // ${l.lineName}`}
+  metaRight={`station_0${l.digit} // ${l.label}`}
+  status={footerStatus}
+  lineColor={l.color}
+  back="projects"
+>
+  <article class="project-sheet schema-sheet">
+    <header class="project-header">
+      <div class="sys-status">
+        <span>{statusLeft}</span>
+        <span>{statusRight}</span>
+      </div>
+
+      <div class="station">
+        <div class="node-circle" style={`--node-ring: ${l.color}`}>
+          <span class="node-digit">{l.digit}</span>
+        </div>
+        <span class="label-plate">{l.greek} // {l.label}</span>
+        <span class="gate-plate line-gate">{l.lineName}</span>
+      </div>
+
+      <h1>{title}</h1>
+      <span class="scientific-subtitle">{subtitle}</span>
+
+      <div class="track-rule" style={`--track-color: ${l.color}`}></div>
+    </header>
+
+    <slot />
+  </article>
+</SchemaLayout>

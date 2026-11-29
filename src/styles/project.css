@@ -1,0 +1,269 @@
+/* Project write-up typography + components (shared by all project pages). */
+
+.project-sheet {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  border: var(--rule-heavy) solid var(--ink-stark);
+  transition: border-color var(--theme-ease), background-color var(--theme-ease);
+}
+
+@media (max-width: 767px) {
+  .project-sheet { margin: 0; padding: 24px 18px; border-left: none; border-right: none; border-top: none; }
+}
+
+.project-sheet {
+  --bird-black: #0c0c12;
+  --bird-white: #e2e2e7;
+}
+:root[data-theme="light"] .project-sheet {
+  --bird-black: #141419;
+  --bird-white: #ffffff;
+}
+
+/* ---- Station header ---- */
+.project-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.project-header .sys-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--line-ink);
+}
+
+.project-header .station { flex-wrap: wrap; gap: 14px 18px; }
+.project-header .node-circle { --node-size: 64px; }
+.line-gate { border-color: var(--line-accent); }
+
+.project-sheet h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 6px 0 0;
+}
+
+.scientific-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--line-ink);
+}
+
+.project-sheet h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 40px 0 16px;
+}
+.project-sheet h2::before {
+  content: '';
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--node-bg);
+  border: 4px solid var(--line-accent);
+}
+
+.project-sheet h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+/* ---- Body copy ---- */
+.theory-block {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-stark);
+}
+.theory-block p { margin: 0 0 18px; }
+.theory-block ul { padding-left: 1.2em; }
+.theory-block li { margin-bottom: 10px; }
+.theory-block strong { font-weight: 800; }
+
+.project-sheet :not(pre) > code {
+  font-size: 0.88em;
+  padding: 1px 5px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--ink-ghost);
+}
+
+.section-kicker {
+  margin: 32px 0 12px !important;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--line-ink);
+}
+
+.highlight-box {
+  position: relative;
+  border-left: 14px solid var(--line-accent);
+  background: var(--bg-canvas);
+  padding: 18px 20px;
+  margin: 26px 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ink-stark);
+  transition: background-color var(--theme-ease);
+}
+
+/* ---- Layout grids ---- */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+@media (min-width: 900px) {
+  .grid-container { grid-template-columns: 1.2fr 1fr; }
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.engineering-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 992px) {
+  .engineering-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.tech-card,
+.image-container,
+.spatial-canvas-container {
+  border: var(--rule-heavy) solid var(--ink-stark);
+  background: var(--bg-canvas);
+  padding: 20px;
+  transition: background-color var(--theme-ease), border-color var(--theme-ease);
+}
+
+.tech-card {
+  display: flex;
+  flex-direction: column;
+}
+.tech-card p { font-size: 0.92rem; line-height: 1.6; margin: 4px 0 14px; }
+
+.image-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+}
+
+.image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  background: var(--bg-raw);
+  border: 2px solid var(--ink-ghost);
+}
+
+.poly-magpie-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+}
+
+/* ---- Tables + code ---- */
+.metric-table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+.metric-table th,
+.metric-table td {
+  border: 1px solid var(--ink-ghost);
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.metric-table th {
+  background: var(--line-accent);
+  color: #050505;
+  font-weight: 700;
+}
+.metric-table td { color: var(--ink-muted); }
+.metric-table td:first-child { color: var(--ink-stark); font-weight: 700; }
+.metric-table strong { color: var(--ink-stark); }
+
+.code-container {
+  margin: 16px 0;
+  background: var(--bg-raw);
+  border: 2px solid var(--ink-ghost);
+  border-top: 6px solid var(--line-accent);
+  padding: 16px;
+  overflow-x: auto;
+}
+.code-container pre { margin: 0; }
+.code-container code {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-stark);
+}
+
+/* ---- Leaflet map (sydney-routing) ---- */
+.map-wrapper {
+  position: relative;
+  height: 450px;
+  border: 2px solid var(--ink-ghost);
+  background: var(--bg-raw);
+  overflow: hidden;
+}
+#map { width: 100%; height: 100%; z-index: 1; }
+
+:root[data-theme="dark"] .project-sheet .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) contrast(1.1);
+}
+:root[data-theme="light"] .project-sheet .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.project-sheet .leaflet-popup-content-wrapper,
+.project-sheet .leaflet-popup-tip {
+  background: var(--bg-raw);
+  color: var(--ink-stark);
+  border: 3px solid var(--ink-stark);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.project-sheet .leaflet-container a.leaflet-popup-close-button { color: var(--ink-stark); }
+.project-sheet .leaflet-bar a {
+  border-radius: 0 !important;
+  background: var(--bg-raw);
+  color: var(--ink-stark);
+  border-color: var(--ink-ghost);
+}
+.map-station-icon { background: transparent; border: none; }
+.map-station-icon .node-circle { --node-size: 34px; }

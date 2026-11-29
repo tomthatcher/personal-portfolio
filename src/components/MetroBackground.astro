@@ -1,0 +1,135 @@
+---
+// Procedural metro background — a Leaflet-free port of the index map's
+// self-avoiding octolinear line generator, drawn into a fixed SVG behind content.
+---
+<svg class="metro-bg" aria-hidden="true" focusable="false" data-metro-bg></svg>
+
+<script>
+  const COLORS = ['#E31837', '#0038A8', '#009B3A', '#FFD100', '#00A3E0', '#702082', '#FF6200'];
+  const GRID = 45;              // same grid + step as the index generator
+  const WEIGHT = 22;
+  const MAX_ACTIVE = 4;
+  const MAX_ALIVE = 14;         // completed lines kept before the oldest fade out
+  const SPAWN_MS = 800;
+  const GROW_MS = 220;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const svg = document.querySelector<SVGSVGElement>('[data-metro-bg]');
+  if (svg) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    const size = () => {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    };
+    size();
+    window.addEventListener('resize', size);
+
+    type Line = { el: SVGPolylineElement; pts: [number, number][]; dir: number; stuck: number; cells: string[] };
+    const occupied = new Set<string>();
+    const active: Line[] = [];
+    const finished: Line[] = [];
+
+    const key = (x: number, y: number) => `${Math.round(x / GRID)},${Math.round(y / GRID)}`;
+    const vec = (i: number) => {
+      const rad = (i * 45 * Math.PI) / 180;
+      return [GRID * Math.cos(rad), GRID * Math.sin(rad)];
+    };
+    const inside = (x: number, y: number) => x > GRID * 0.5 && x < w - GRID * 0.5 && y > GRID * 0.5 && y < h - GRID * 0.5;
+    const draw = (l: Line) => l.el.setAttribute('points', l.pts.map(p => p.join(',')).join(' '));
+
+    const retire = (l: Line) => {
+      finished.push(l);
+      while (finished.length > MAX_ALIVE) {
+        const old = finished.shift()!;
+        old.el.classList.add('is-fading');
+        setTimeout(() => {
+          old.el.remove();
+          old.cells.forEach(c => occupied.delete(c));
+        }, 2000);
+      }
+    };
+
+    const spawn = () => {
+      if (active.length >= MAX_ACTIVE) return;
+      const x = Math.round((GRID + Math.random() * (w - GRID * 2)) / GRID) * GRID;
+      const y = Math.round((GRID + Math.random() * (h - GRID * 2)) / GRID) * GRID;
+      const k = key(x, y);
+      if (occupied.has(k) || !inside(x, y)) return;
+
+      const el = document.createElementNS(NS, 'polyline');
+      el.setAttribute('stroke', COLORS[Math.floor(Math.random() * COLORS.length)]);
+      el.setAttribute('stroke-width', String(WEIGHT));
+      svg.appendChild(el);
+
+      const line: Line = { el, pts: [[x, y]], dir: Math.floor(Math.random() * 8), stuck: 0, cells: [k] };
+      occupied.add(k);
+      draw(line);
+      active.push(line);
+    };
+
+    const grow = () => {
+      for (let i = active.length - 1; i >= 0; i--) {
+        const line = active[i];
+        const [lx, ly] = line.pts[line.pts.length - 1];
+        let moved = false;
+        // Keep straight, then 45° turns, then 90° turns
+        for (const turn of [0, 1, -1, 2, -2]) {
+          const d = (line.dir + turn + 8) % 8;
+          const [dx, dy] = vec(d);
+          const nx = lx + dx, ny = ly + dy;
+          const k = key(nx, ny);
+          if (!occupied.has(k) && inside(nx, ny)) {
+            line.pts.push([nx, ny]);
+            line.cells.push(k);
+            occupied.add(k);
+            line.dir = d;
+            line.stuck = 0;
+            moved = true;
+            draw(line);
+            break;
+          }
+        }
+        if (!moved && ++line.stuck > 1) {
+          active.splice(i, 1);
+          if (line.pts.length < 2) {
+            line.el.remove();
+            line.cells.forEach(c => occupied.delete(c));
+          } else {
+            retire(line);
+          }
+        }
+      }
+    };
+
+    if (reduced) {
+      // Static composition: grow a fixed set once, no animation.
+      for (let n = 0; n < 200; n++) { spawn(); grow(); }
+    } else {
+      setInterval(() => { if (!document.hidden) spawn(); }, SPAWN_MS);
+      setInterval(() => { if (!document.hidden) grow(); }, GROW_MS);
+    }
+  }
+</script>
+
+<style is:global>
+  .metro-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--metro-bg-opacity);
+    transition: opacity var(--theme-ease);
+  }
+  .metro-bg polyline {
+    fill: none;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    transition: opacity 2s ease;
+  }
+  .metro-bg polyline.is-fading { opacity: 0; }
+</style>

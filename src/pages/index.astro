@@ -1,35 +1,30 @@
 ---
 // src/pages/index.astro
-// Frontmatter clear to avoid compilation friction
+import 'leaflet/dist/leaflet.css';
+import SchemaLayout from '../layouts/SchemaLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Numogram // Network</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    
-    <div id="terminal-brand">
-      tom_thatcher<span class="terminal-cursor">_</span>
-    </div>
+<SchemaLayout title="Numogram // Network" bare>
+  
+  <div id="terminal-brand">
+    tom_thatcher<span class="terminal-cursor">_</span>
+  </div>
 
-    <button id="theme-toggle" aria-label="Toggle System Schema">
-      [ SYS_THEME // DARK ]
-    </button>
+  <button
+    id="theme-toggle"
+    data-theme-toggle
+    data-label-dark="[ SYS_THEME // DARK ]"
+    data-label-light="[ SYS_THEME // LIGHT ]"
+    aria-label="Toggle System Schema"
+  >
+    [ SYS_THEME // DARK ]
+  </button>
 
-    <main class="terminal-screen">
-      <div id="numogram-ui"></div>
-    </main>
+  <main class="terminal-screen">
+    <div id="numogram-ui"></div>
+  </main>
 
-  </body>
-</html>
+</SchemaLayout>
 
 <script>
   import L from 'leaflet';
@@ -268,7 +263,7 @@
             <span class="inner-digit">${numogramDigits[key]}</span>
           </div>
           <div class="floating-label">
-            <a href="/personal-portfolio/${key}" class="raw-anchor">${parsedLabel}</a>
+            <a href="${import.meta.env.BASE_URL}${key}" class="raw-anchor">${parsedLabel}</a>
           </div>
         </div>
       `,
@@ -420,67 +415,10 @@
   setInterval(spawnMetroLine, 800); 
   setInterval(growMetroLines, 220);
 
-  // 9. Light/Dark Mode DOM Switch Logic
-  const toggleBtn = document.getElementById('theme-toggle');
-  toggleBtn.addEventListener('click', () => {
-    const isLight = document.body.classList.toggle('light-schema');
-    toggleBtn.innerText = isLight ? '[ SYS_THEME // LIGHT ]' : '[ SYS_THEME // DARK ]';
-  });
+  // 9. Light/Dark switching is handled by SchemaLayout ([data-theme-toggle]) and persists across pages.
 </script>
 
 <style>
-  /* System Typography & Theme Variable Mapping */
-  :root {
-    --bg-raw: #050505;
-    --track-fill: #ffffff;
-    --arrow-fill: #000000;
-    --hatch-fill: #ffffff;
-    
-    --node-bg: #e2e2e2;
-    --node-border: #ffffff;
-    --node-text: #050505;
-    --label-bg: #050505;
-    --label-text: #ffffff;
-    
-    --gate-bg: #050505;
-    --gate-border: #ffffff;
-    --gate-text: #ffffff;
-    
-    --metro-opacity: 0.45;
-    --font-wipeout: 'Archivo', 'Helvetica Neue', sans-serif;
-  }
-
-  /* Inverted Archetype Variables (System Blueprint Light Mode) */
-  body.light-schema {
-    --bg-raw: #f2f2f2;
-    --track-fill: #050505;
-    --arrow-fill: #ffffff; 
-    --hatch-fill: #000000;
-    
-    --node-bg: #151515;
-    --node-border: #050505;
-    --node-text: #f2f2f2;
-    --label-bg: #f2f2f2;
-    --label-text: #050505;
-    
-    --gate-bg: #f2f2f2;
-    --gate-border: #050505;
-    --gate-text: #050505;
-    
-    --metro-opacity: 0.28;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: var(--font-wipeout);
-    background-color: var(--bg-raw);
-    transition: background-color 0.25s ease;
-  }
-
   /* Fixed Terminal Brand Header */
   #terminal-brand {
     position: fixed;
@@ -519,7 +457,8 @@
     color: var(--label-text);
     border: 2px solid var(--label-text);
     padding: 6px 12px;
-    font-family: monospace; 
+    font-family: monospace;
+    text-transform: none;
     font-weight: 900;
     cursor: pointer;
     letter-spacing: 0.05em;
@@ -650,7 +589,7 @@
     transition: background-color 0.25s ease;
   }
 
-  :global(.raw-anchor) {
+  :global(.leaflet-container .raw-anchor) {
     color: var(--label-text);
     font-family: var(--font-wipeout);
     text-decoration: none;
@@ -666,13 +605,13 @@
     background-color: var(--node-border);
   }
 
-  body:not(.light-schema) :global(.numogram-brutalist-node:hover .raw-anchor) {
+  :global(:root[data-theme="dark"] .numogram-brutalist-node:hover .raw-anchor) {
     color: #bcbcbc;
     text-decoration: underline;
     text-underline-offset: 5px;
   }
 
-  body.light-schema :global(.numogram-brutalist-node:hover .raw-anchor) {
+  :global(:root[data-theme="light"] .numogram-brutalist-node:hover .raw-anchor) {
     color: #555555;
     text-decoration: underline;
     text-underline-offset: 5px;

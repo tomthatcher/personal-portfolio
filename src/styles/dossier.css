@@ -1,0 +1,110 @@
+/* Two-column "dossier" layout shared by about + music. */
+
+.dossier {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  min-height: calc(100vh - 140px);
+}
+
+@media (max-width: 900px) {
+  .dossier { grid-template-columns: 1fr; }
+  .dossier-left { border-right: none !important; border-bottom: var(--rule-heavy) solid var(--ink-stark); }
+  .sticky-manifesto { position: relative !important; top: 0 !important; }
+  .dossier-left, .dossier-right { padding: 32px 20px !important; }
+}
+
+.dossier-left {
+  position: relative;
+  z-index: 1;
+  padding: 56px 64px;
+  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+  border-right: var(--rule-heavy) solid var(--ink-stark);
+  transition: background-color var(--theme-ease), border-color var(--theme-ease);
+}
+
+.sticky-manifesto {
+  position: sticky;
+  top: 96px;
+}
+
+.dossier-station { margin-bottom: 32px; }
+
+.dossier-index,
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+.dossier-heading {
+  font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+}
+
+.dossier-lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin: 0 0 32px;
+  max-width: 420px;
+}
+
+.dossier-subtext {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin: 0 0 40px;
+  max-width: 420px;
+}
+
+.coordinate-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 2px dashed var(--ink-ghost);
+  padding-top: 32px;
+}
+
+.coord-row {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.coord-label { color: var(--ink-muted); width: 100px; flex-shrink: 0; }
+.coord-value { font-weight: 700; }
+
+.dossier-right {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 56px 64px;
+}
+
+.stratum-card {
+  --c: var(--track-fill);
+  display: flex;
+  flex-direction: column;
+}
+.stratum-card .gate-plate { border-color: var(--c); }
+.stratum-card .track-rule { --track-color: var(--c); margin-top: 16px; max-width: 580px; }
+
+.card-title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin: 0 0 20px;
+}
+
+.card-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin: 0 0 20px;
+  max-width: 580px;
+}

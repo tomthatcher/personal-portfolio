@@ -1,0 +1,332 @@
+/* =====================================================================
+   NUMOGRAM SCHEMA — shared design system
+   Single source of truth for tokens + motifs used on every page.
+   Motifs are lifted directly from the index network map.
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Metro line palette (same set as the index background generator) */
+  --metro-red: #E31837;
+  --metro-blue: #0038A8;
+  --metro-green: #009B3A;
+  --metro-yellow: #FFD100;
+  --metro-cyan: #00A3E0;
+  --metro-purple: #702082;
+  --metro-orange: #FF6200;
+
+  --font-display: 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'Courier New', monospace;
+  --font-wipeout: var(--font-display); /* legacy alias used by the index map */
+
+  --rule-heavy: 4px;
+  --line-accent: var(--ink-stark);
+  /* Accent safe for text: pulled toward the ink colour so it reads in both themes */
+  --line-ink: color-mix(in srgb, var(--line-accent) 72%, var(--ink-stark));
+  --theme-ease: 0.25s ease;
+}
+
+:root,
+:root[data-theme="dark"] {
+  --bg-raw: #050505;
+  --bg-canvas: #0c0c0c;
+  --bg-sheet: rgba(5, 5, 5, 0.86);
+  --ink-stark: #ffffff;
+  --ink-muted: #8a8a8a;
+  --ink-ghost: #262626;
+
+  --track-fill: #ffffff;
+  --arrow-fill: #000000;
+  --hatch-fill: #ffffff;
+
+  --node-bg: #e2e2e2;
+  --node-border: #ffffff;
+  --node-text: #050505;
+  --label-bg: #050505;
+  --label-text: #ffffff;
+
+  --gate-bg: #050505;
+  --gate-border: #ffffff;
+  --gate-text: #ffffff;
+
+  --metro-opacity: 0.45;      /* index map */
+  --metro-bg-opacity: 0.38;   /* subtle background on content pages */
+}
+
+:root[data-theme="light"] {
+  --bg-raw: #f2f2f2;
+  --bg-canvas: #e8e8e8;
+  --bg-sheet: rgba(242, 242, 242, 0.88);
+  --ink-stark: #050505;
+  --ink-muted: #5f5f5f;
+  --ink-ghost: #d4d4d4;
+
+  --track-fill: #050505;
+  --arrow-fill: #ffffff;
+  --hatch-fill: #000000;
+
+  --node-bg: #151515;
+  --node-border: #050505;
+  --node-text: #f2f2f2;
+  --label-bg: #f2f2f2;
+  --label-text: #050505;
+
+  --gate-bg: #f2f2f2;
+  --gate-border: #050505;
+  --gate-text: #050505;
+
+  --metro-opacity: 0.28;
+  --metro-bg-opacity: 0.3;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background-color: var(--bg-raw);
+  color: var(--ink-stark);
+  font-family: var(--font-display);
+  transition: background-color var(--theme-ease), color var(--theme-ease);
+}
+
+body {
+  min-height: 100vh;
+  text-transform: lowercase;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Index map: full-bleed, no document scroll */
+html:has(body.is-bare), body.is-bare {
+  height: 100%;
+  overflow: hidden;
+}
+body.is-bare { display: block; }
+
+code, pre, kbd { font-family: var(--font-mono); text-transform: none; }
+
+::selection { background: var(--ink-stark); color: var(--bg-raw); }
+
+:focus-visible {
+  outline: 3px solid var(--line-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Shared chrome (header / footer) ---------- */
+.schema-header,
+.schema-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--bg-raw);
+  transition: background-color var(--theme-ease), border-color var(--theme-ease);
+}
+
+.schema-header {
+  position: sticky;
+  top: 0;
+  border-bottom: var(--rule-heavy) solid var(--ink-stark);
+}
+
+.schema-footer {
+  border-top: var(--rule-heavy) solid var(--ink-stark);
+}
+
+.brand {
+  color: var(--ink-stark);
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand:hover { color: var(--ink-muted); }
+
+.terminal-cursor {
+  font-weight: 900;
+  animation: terminalBlink 1s steps(2, start) infinite;
+}
+@keyframes terminalBlink { to { visibility: hidden; } }
+
+.header-meta {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  color: var(--ink-muted);
+}
+.header-meta .meta-left { color: var(--ink-stark); }
+
+.footer-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.return-node {
+  color: var(--ink-stark);
+  text-decoration: none;
+  font-weight: 700;
+}
+.return-node:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.theme-btn {
+  background: var(--bg-raw);
+  color: var(--label-text);
+  border: 2px solid var(--label-text);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover { background: var(--label-text); color: var(--bg-raw); }
+
+.system-status { color: var(--ink-muted); }
+
+/* Content sits above the metro background on a translucent sheet */
+.schema-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+}
+
+.schema-sheet {
+  background: var(--bg-sheet);
+  transition: background-color var(--theme-ease);
+}
+
+/* ---------- Motif: numbered station node (index .solid-node-circle) ---------- */
+.node-circle {
+  --node-size: 56px;
+  width: var(--node-size);
+  height: var(--node-size);
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--node-bg);
+  border: calc(var(--node-size) / 14) solid var(--node-ring, var(--node-border));
+  transition: transform 0.12s cubic-bezier(0.215, 0.61, 0.355, 1), background-color var(--theme-ease), border-color var(--theme-ease);
+}
+.node-circle.is-latent {
+  background: var(--bg-raw);
+  border-style: dashed;
+  border-color: var(--ink-muted);
+}
+.node-circle.is-latent .node-digit { color: var(--ink-muted); }
+
+.node-digit {
+  color: var(--node-text);
+  font-family: var(--font-display);
+  font-size: calc(var(--node-size) * 0.46);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  transition: color var(--theme-ease);
+}
+
+/* Station label plate (index .floating-label + .raw-anchor) */
+.label-plate {
+  display: inline-block;
+  background: var(--label-bg);
+  color: var(--label-text);
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--theme-ease), color var(--theme-ease);
+}
+a.label-plate:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.station {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- Motif: gate plate (index .gate-plate) ---------- */
+.gate-plate {
+  display: inline-block;
+  min-width: 38px;
+  padding: 0 6px;
+  height: 22px;
+  line-height: 16px;
+  background-color: var(--gate-bg);
+  color: var(--gate-text);
+  border: 3px solid var(--gate-border);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 200;
+  text-align: center;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color var(--theme-ease), color var(--theme-ease), border-color var(--theme-ease);
+}
+
+/* ---------- Motif: heavy track with flowing nested chevrons ---------- */
+.track-rule {
+  --track-h: 14px;
+  position: relative;
+  height: var(--track-h);
+  width: 100%;
+  background: var(--track-color, var(--track-fill));
+  overflow: hidden;
+  transition: background-color var(--theme-ease);
+}
+.track-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--arrow-fill);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M36 2.5l5 4.5-5 4.5M39 2.5l5 4.5-5 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") repeat-x left center / 80px 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M36 2.5l5 4.5-5 4.5M39 2.5l5 4.5-5 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E") repeat-x left center / 80px 100%;
+  animation: trackFlow 2.4s linear infinite;
+}
+.track-rule.is-reverse::after { animation-direction: reverse; }
+.track-rule.is-thin { --track-h: 8px; }
+.track-rule.is-thin::after { display: none; }
+
+@keyframes trackFlow {
+  from { -webkit-mask-position: 0 center; mask-position: 0 center; }
+  to   { -webkit-mask-position: 80px center; mask-position: 80px center; }
+}
+
+/* Mono meta labels used across pages */
+.meta-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-rule::after,
+  .terminal-cursor { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .schema-header { position: relative; padding: 12px 18px; }
+  .header-meta .meta-right { display: none; }
+  .brand { font-size: 1.15rem; }
+  .schema-footer { padding: 14px 18px; }
+}
